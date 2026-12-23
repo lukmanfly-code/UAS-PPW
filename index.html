@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Wajib ada supaya tampilan menyesuaikan lebar HP dan tablet -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpustakaan Kampus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER: judul dan pesan pembuka ===== -->
+  <header>
+    <div class="wadah">
+      <small>Sumber belajar kampus</small>
+      <h1>Perpustakaan Kampus</h1>
+      <p>Temukan buku dan sumber digital yang mendukung perkuliahan.</p>
+    </div>
+  </header>
+
+  <!-- ===== KATALOG: pencarian, filter, tiga kartu ===== -->
+  <section class="wadah">
+    <h2>Temukan di perpustakaan</h2>
+    <div class="alat">
+      <form id="form-cari" class="cari">
+        <input type="search" id="cari" placeholder="Cari buku atau layanan..." aria-label="Cari">
+        <button class="utama">Cari</button>
+      </form>
+      <div class="filter">
+        <button type="button" class="aktif" data-kategori="Semua">Semua</button>
+        <button type="button" data-kategori="Layanan">Layanan</button>
+        <button type="button" data-kategori="Koleksi">Koleksi</button>
+        <button type="button" data-kategori="Digital">Digital</button>
+      </div>
+    </div>
+    <p id="kosong" hidden>Tidak ada yang cocok. Coba kata lain atau pilih Semua.</p>
+
+    <!-- data-kategori dipakai JavaScript untuk menyaring kartu -->
+    <div class="kartu-grid">
+      <article class="kartu" data-kategori="Layanan">
+        <img src="perpus.jpg" alt="Rak buku di ruang perpustakaan">
+        <div><span>Layanan</span><h3>Peminjaman buku</h3><p>Lihat panduan peminjaman dan pengembalian koleksi.</p></div>
+      </article>
+      <article class="kartu" data-kategori="Koleksi">
+        <img src="buku.jpg" alt="Deretan buku di rak">
+        <div><span>Koleksi</span><h3>Buku teknologi web</h3><p>Temukan referensi HTML, CSS, JavaScript, dan perancangan web.</p></div>
+      </article>
+      <article class="kartu" data-kategori="Digital">
+        <img src="digital.jpg" alt="Ruang komputer perpustakaan">
+        <div><span>Digital</span><h3>Referensi digital</h3><p>Dapatkan informasi akses e-book dan jurnal.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== JADWAL LAYANAN ===== -->
+  <section class="wadah">
+    <h2>Jadwal layanan</h2>
+    <table>
+      <tr><th>Layanan</th><th>Hari</th><th>Jam</th></tr>
+      <tr><td>Peminjaman buku</td><td>Senin–Jumat</td><td>08.00–16.00</td></tr>
+      <tr><td>Pengembalian</td><td>Senin–Jumat</td><td>08.00–16.00</td></tr>
+      <tr><td>Konsultasi referensi</td><td>Rabu–Jumat</td><td>10.00–14.00</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== FORMULIR PERTANYAAN ===== -->
+  <section class="kontak">
+    <div class="wadah dua-kolom">
+      <div>
+        <h2>Hubungi perpustakaan</h2>
+        <p>Punya pertanyaan? Kirim pesan kepada tim perpustakaan.</p>
+      </div>
+      <!-- "required" membuat browser mengecek isian secara otomatis -->
+      <form id="formulir">
+        <div class="baris">
+          <label>Nama<input name="nama" placeholder="Nama lengkap" required></label>
+          <label>Email<input type="email" name="email" placeholder="nama@contoh.com" required></label>
+        </div>
+        <fieldset>
+          <legend>Topik</legend>
+          <label><input type="radio" name="topik" value="Peminjaman" required> Peminjaman</label>
+          <label><input type="radio" name="topik" value="Rekomendasi buku"> Rekomendasi buku</label>
+          <label><input type="radio" name="topik" value="Akses digital"> Akses digital</label>
+        </fieldset>
+        <label>Pesan<textarea name="pesan" rows="3" placeholder="Tulis pesan Anda..." required></textarea></label>
+        <button class="utama">Kirim</button>
+        <p id="hasil" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer><div class="wadah">Lukman Nur Hakim · Data simulasi praktikum</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

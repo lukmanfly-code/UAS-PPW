@@ -1,0 +1,53 @@
+/* ========== GAYA DASAR (berlaku di semua perangkat) ========== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Segoe UI", sans-serif; color: #172b4d; line-height: 1.5; }
+.wadah { max-width: 1140px; margin: 0 auto; padding: 16px 24px; }
+header { background: #13294b; color: #fff; padding: 40px 0; }
+header small { text-transform: uppercase; font-weight: 700; }
+h1 { font-size: 48px; margin: 8px 0; line-height: 1.1; }
+input, textarea { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid #cfd8e6; border-radius: 6px; }
+button { font: inherit; padding: 8px 16px; border: 1px solid #cfd8e6; border-radius: 6px; background: #fff; color: #172b4d; cursor: pointer; }
+button.utama, button.aktif { background: #13294b; color: #fff; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.cari { display: flex; gap: 8px; }
+[hidden] { display: none !important; }
+.kartu-grid { display: grid; gap: 16px; margin-top: 16px; }
+.kartu { border: 1px solid #dde4ee; border-radius: 8px; overflow: hidden; }
+.kartu img { width: 100%; height: 180px; object-fit: cover; }
+.kartu div { padding: 8px 16px; }
+.kartu span { font-size: 13px; background: #e8eef8; padding: 2px 8px; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border: 1px solid #dde4ee; }
+th { background: #e8eef8; }
+.kontak { background: #f3f6fb; padding: 16px 0; margin-top: 24px; }
+.kontak form { background: #fff; border: 1px solid #dde4ee; border-radius: 8px; padding: 16px; }
+label { display: block; margin-bottom: 12px; font-weight: 600; }
+fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+fieldset label { display: inline-block; margin: 0 16px 0 0; font-weight: 400; }
+fieldset input { width: auto; }
+footer { background: #13294b; color: #fff; }
+
+/* ========== DESKTOP (1024px ke atas) ========== */
+@media (min-width: 1024px) {
+  .alat { display: flex; justify-content: space-between; }
+  .cari { width: 45%; }
+  .kartu-grid { grid-template-columns: repeat(3, 1fr); }
+  .dua-kolom { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+
+/* ========== TABLET (601px sampai 1023px) ========== */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .filter { margin-top: 12px; }
+  .kartu-grid { grid-template-columns: repeat(2, 1fr); }
+  .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+
+/* ========== HP (600px ke bawah) ========== */
+@media (max-width: 600px) {
+  h1 { font-size: 34px; }
+  .filter { margin-top: 12px; }
+  th, td { padding: 8px; font-size: 13px; }
+  fieldset label { display: block; }
+  #formulir .utama { width: 100%; }
+}
